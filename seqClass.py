@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# This script classifies a sequence as DNA or RNA, and can optionally search for a motif
 
 import sys, re
 from argparse import ArgumentParser
@@ -22,6 +23,8 @@ if re.search('^[ACGTU]+$', args.seq):
         print ('The sequence can be DNA or RNA')
 else:
     print ('The sequence is not DNA nor RNA')
+
+# If a motif was given, search for it in the sequence
 if args.motif:
     args.motif = args.motif.upper()
     print(f'Motif search enabled: looking for motif "{args.motif}" in sequence "{args.seq}"... ', end = '')
